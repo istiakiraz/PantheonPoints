@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom brand colors from design */
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-teal-light: var(--teal-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-navy: var(--navy);
+
+  /* Feature icon colors */
+  --color-icon-gold: var(--icon-gold);
+  --color-icon-teal: var(--icon-teal);
+  --color-icon-orange: var(--icon-orange);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Brand Colors - Hex Format */
+  --teal: #0197b2;
+  --teal-dark: #003366;
+  --teal-light: #00d3f2;
+  --gold: #c9a227;
+  --gold-light: #e5c564;
+  --navy: #0a2540;
+
+  /* Feature Icon Colors */
+  --icon-gold: #f0bb1f;
+  --icon-teal: #006380;
+  --icon-orange: #f15a2b;
+
+  /* Core semantic colors mapped to brand */
+  --background: #ffffff;
+  --foreground: #0a2540;
+  --card: #ffffff;
+  --card-foreground: #0a2540;
+  --popover: #ffffff;
+  --popover-foreground: #0a2540;
+  --primary: #003366;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f9ff;
+  --secondary-foreground: #003366;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #eeeeee;
+  --accent-foreground: #0a2540;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #0e7490;
+
+  /* Chart colors using brand palette */
+  --chart-1: #0e7490;
+  --chart-2: #c9a227;
+  --chart-3: #2dd4bf;
+  --chart-4: #e5c564;
+  --chart-5: #0a2540;
+
+  /* Sidebar using brand colors */
+  --sidebar: #003366;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #c9a227;
+  --sidebar-primary-foreground: #0a2540;
+  --sidebar-accent: #004080;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #004080;
+  --sidebar-ring: #c9a227;
+}
+
+.dark {
+  /* Brand Colors - Dark mode (Hex) */
+  --teal: #14b8a6;
+  --teal-dark: #0f172a;
+  --teal-light: #5eead4;
+  --gold: #fbbf24;
+  --gold-light: #fcd34d;
+  --navy: #020617;
+
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #5eead4;
+  --primary-foreground: #0f172a;
+  --secondary: #334155;
+  --secondary-foreground: #f8fafc;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #fbbf24;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --border: #334155;
+  --input: #334155;
+  --ring: #5eead4;
+
+  /* Chart colors - dark mode */
+  --chart-1: #5eead4;
+  --chart-2: #fbbf24;
+  --chart-3: #14b8a6;
+  --chart-4: #fcd34d;
+  --chart-5: #67e8f9;
+
+  /* Sidebar - dark mode */
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #fbbf24;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #334155;
+  --sidebar-ring: #fbbf24;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-primary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-teal rounded-none hover:bg-muted-foreground;
+  }
+}
